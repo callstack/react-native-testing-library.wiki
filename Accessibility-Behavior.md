@@ -8,31 +8,31 @@ Methods of testing:
 
 | Component     | Screen reader | Label | Value | Traits | Identifier | Hint | User Input Label |
 | ------------- | ------------- | ----- | ----- | ------ | ---------- | ---- | ---------------- |
-| `<Text >Hello!</Text>` | Hello! | Hello ! | (none) | Static Text | (none) | (none) | Hello ! |
-| `<Text accessible accessibilityRole="text">Hello!</Text>` | Hello! | Hello ! | (none) | Static Text | (none) | (none) | Hello ! |
-| `<Text accessible={true}>Hello!</Text>` | Hello! | Hello ! | (none) | Static Text | (none) | (none) | Hello ! |
-| `<Text accessible={false}>Hello!</Text>` | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) |
-| `<Text accessibilityRole="text">Hello!</Text>` | Hello! | Hello ! | (none) | Static Text | (none) | (none) | Hello ! |
-| `<Text accessibilityRole="none">Hello!</Text>` | Hello! | Hello ! | (none) | (none) | (none) | (none) | Hello ! |
+| `<Text>Hello!</Text>` | Hello! | Hello ! | (none) | Static Text | (none) | (none) | Hello ! |
+|  `accessible={true} accessibilityRole="text"` | Hello! | Hello ! | (none) | Static Text | (none) | (none) | Hello ! |
+| `accessible={true}` | Hello! | Hello ! | (none) | Static Text | (none) | (none) | Hello ! |
+| `accessible={false}` | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) |
+| `accessibilityRole="text"` | Hello! | Hello ! | (none) | Static Text | (none) | (none) | Hello ! |
+| `accessibilityRole="none"` | Hello! | Hello ! | (none) | (none) | (none) | (none) | Hello ! |
 
 Findings:
-* default `accessible` prop value is `true`
-* default `accessibilityRole` is `"text"`
-* changing `accessible` to `false` makes screen reader ignore the view
-* changing `accessibilityRole` to `"none"` removes Static Text trait, but view is still readable by screen reader
+* iOS behaves the same for when `accessible={true}` or when prop is not specified
+* iOS behaves the same for when `accessibilityRole="text"` or when prop is not specified
+* iOS ignores element when `accessible={false}`
+* ichanging `accessibilityRole` to `"none"` removes Static Text trait, but view is still readable by screen reader
 
 ## `<Text>` behavior in Android
 
 | Component     | Screen reader |
 | ------------- | ------------- |
 | `<Text >Hello!</Text>` | Hello! |
-| `<Text accessible accessibilityRole="text">Hello!</Text>` | Hello! |
-| `<Text accessible={true}>Hello!</Text>` | Hello! |
-| `<Text accessible={false}>Hello!</Text>` | Hello! |
-| `<Text accessibilityRole="text">Hello!</Text>` | Hello! |
-| `<Text accessibilityRole="none">Hello!</Text>` | Hello! |
-| `<Text importantForAccessibility="no">Hello!</Text>` | (ignored) |
-| `<Text importantForAccessibility="no-hide-descendants">Hello!</Text>` | (ignored) |
+| `accessible={true} accessibilityRole="text"` | Hello! |
+| `accessible={true}` | Hello! |
+| `accessible={false}` | Hello! |
+| `accessibilityRole="text"` | Hello! |
+| `accessibilityRole="none"` | Hello! |
+| `importantForAccessibility="no"` | (ignored) |
+| `importantForAccessibility="no-hide-descendants"` | (ignored) |
 
 Findings:
 * Android `accessible` props does not affect TalkBack screen reader behaviour
