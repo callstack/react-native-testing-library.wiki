@@ -11,7 +11,7 @@ Methods of testing:
 | `<Text >Hello!</Text>` | Hello! | Hello ! | (none) | Static Text | (none) | (none) | Hello ! |
 | `<Text accessible accessibilityRole="text">Hello!</Text>` | Hello! | Hello ! | (none) | Static Text | (none) | (none) | Hello ! |
 | `<Text accessible={true}>Hello!</Text>` | Hello! | Hello ! | (none) | Static Text | (none) | (none) | Hello ! |
-| `<Text accessible={false}>Hello!</Text>` | (ignored) | (none) | (none) | (none) | (none) | (none) | (none) |
+| `<Text accessible={false}>Hello!</Text>` | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) |
 | `<Text accessibilityRole="text">Hello!</Text>` | Hello! | Hello ! | (none) | Static Text | (none) | (none) | Hello ! |
 | `<Text accessibilityRole="none">Hello!</Text>` | Hello! | Hello ! | (none) | (none) | (none) | (none) | Hello ! |
 
