@@ -42,8 +42,9 @@ Findings:
 ## `<Text>` handling recommendations
 * assume default `accessible` value of `true`
 * assume default `accessibilityRole` of `text`
-* assume no role when `accessible={false}` or `accessibilityRole="none"` (based on iOS semantics)
-* assume no role when `importantForAccessibility="no"` or `importantForAccessibility="no-hide-descendants"` (based on Android semantics)
+* assume none role when `accessibilityRole="none"`
+* assume excluded from accessibility when `accessible={false}`  (based on iOS semantics)
+* assume excluded from accessibility role when `importantForAccessibility="no"` or `importantForAccessibility="no-hide-descendants"` (based on Android semantics)
 
 # `<TextInput>` component
 
@@ -63,3 +64,31 @@ Findings:
 * iOS ignores `accessibilityRole="none"` the elements behaves the same as without role attribute
 * iOS reacts to `accessibilityRole="search"` by reading the "serach field" trait name 
 * iOS reacts to `editable={false}` by reading the "not enabled" trait name
+
+## `<TextInput>` behavior in Android
+
+| Component     | Screen reader |
+| ------------- | ------------- |
+| `<TextInput defaultValue="Hello" />` | Hello - edit box - double tap to edit text - double tap and hold to long press |
+| `accessible={true}` | Hello - edit box - double tap to edit text - double tap and hold to long press |
+| `accessible={false}` | Hello - edit box - double tap to edit text - double tap and hold to long press |
+| `accessibilityRole="search` | Hello - edit box - double tap to edit text - double tap and hold to long press |
+| `accessibilityRole="none` | Hello - edit box - double tap to **activate** - double tap and hold to long press |
+| `editable={false}` | Hello - edit box - disabled |
+| `importantForAccessibility="no"` | (ignored) |
+| `importantForAccessibility="no-hide-descendants"` | (ignored) |
+
+Findings:
+* Android ignores `accessible={false}` attribute, it behaves the same as default and `true` value
+* Android ignores `accessibilityRole="search"` the elements behaves the same as without role attribute
+* Android slight alters the read text when `accessibilityRole="none"`, it says "double tap to **activate**" instead of "to edit text"
+
+## `<TextInput>` handling recommendations
+* assume "search" role when `accessibilityRole="search"`
+* assume excluded from accessibility role when `importantForAccessibility="no"` or `importantForAccessibility="no-hide-descendants"` (based on Android semantics)
+* assume `accessibilityState` disabled when `editable={false}`
+* consider assuming excluded from accessibility when `accessible={false}` (based on other elements behavior) `TextInput` behavior might be a bug
+* consider assuming implicit ARIA role of `textbox` when no explicit role is provided (based on the fact that Android reads "edit box" hint
+
+
+
