@@ -56,7 +56,7 @@ Findings:
 | `accessible={false}` | Hello | (none) | Hello | (empty) | (none) | (none) | Hello |
 | `accessibilityRole="search` | Hello - search field | (none) | Hello | Search Field | (none) | (none) | Search Field |
 | `accessibilityRole="none"` | Hello | (none) | Hello | (empty) | (none) | (none) | Hello |
-| `editable={false} | Hello - not enabled | (none) | Hello | Not enabled | (none) | (none) | Hello |
+| `editable={false}` | Hello - not enabled | (none) | Hello | Not enabled | (none) | (none) | Hello |
 
 Findings:
 * iOS ignores `accessible={false}` attribute, it behaves the same as default and `true` value
