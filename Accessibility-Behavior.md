@@ -91,4 +91,48 @@ Findings:
 * consider assuming implicit ARIA role of `textbox` when no explicit role is provided (based on the fact that Android reads "edit box" hint
 
 
+# `<View>` component
 
+## `<View>` behavior in iOS
+
+| Component     | Screen reader | Label | Value | Traits | Identifier | Hint | User Input Label |
+| ------------- | ------------- | ----- | ----- | ------ | ---------- | ---- | ---------------- |
+| `<View />` | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) |
+| `accessible={true}` | Description for element unavailable | (none) | (none) | (empty) | (none) | (none) | (Empty Array) |
+| `accessible={false}` | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) |
+| `accessibilityRole="button"` | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) |
+| `accessibilityRole="none"` | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) |
+| `onPress={() => {}}` | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) | (ignored) |
+| `accessible={true} accessibilityRole="button"` | Button| (ignored) | (ignored) | Button | (ignored) | (ignored) | (ignored) |
+
+
+Findings:
+* iOS ignores element when `accessible={false}` or when prop is not specified 
+* iOS notices element when `accessible={true}`
+* iOS notices `accessibilityRole` only when `accessible={true}`
+* setting `accessibilityRole` or `onPress` alone does not affect iOS
+
+## `<View>` behavior in Android
+
+| Component     | Screen reader |
+| ------------- | ------------- |
+| `<View />` | (ignored) |
+| `accessible={true}` | (nothing, but focusable) |
+| `accessible={false}` | (ignored) |
+| `accessibilityRole="button"` | (ignored) |
+| `accessibilityRole="none"` | (ignored) |
+| `onPress={() => {}}` | (ignored) |
+| `accessible={true} accessibilityRole="button"` | Button - double tap to activate |
+| `importantForAccessibility="yes"` | (ignored) |
+
+Findings:
+* Android ignores element when `accessible={false}` or when prop is not specified 
+* Android notices element when `accessible={true}` (becomes focusable)
+* Android notices `accessibilityRole` only when `accessible={true}` (reads the role)
+* setting `accessibilityRole` or `onPress` alone does not affect Android
+* Android ignores element if `importantForAccessibility` value `"yes"`
+
+## `<Text>` handling recommendations
+* assume default `accessible` value of `false`
+* assume excluded from accessibility when `accessible={false}` or default
+* assume has default role "none" when `accessible={true}`
