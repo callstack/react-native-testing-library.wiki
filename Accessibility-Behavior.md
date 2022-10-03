@@ -132,7 +132,7 @@ Findings:
 * setting `accessibilityRole` or `onPress` alone does not affect Android
 * Android ignores element if `importantForAccessibility` value `"yes"`
 
-## `<Text>` handling recommendations
+## `<View>` handling recommendations
 * assume default `accessible` value of `false`
 * assume excluded from accessibility when `accessible={false}` or default
 * assume has default role "none" when `accessible={true}`
