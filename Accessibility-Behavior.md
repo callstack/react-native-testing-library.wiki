@@ -137,13 +137,5 @@ Findings:
 * assume excluded from accessibility when `accessible={false}` or default
 * assume has default role "none" when `accessible={true}`
 
-# Accessibility State
 
-| Control | Screen Reader | Label | Value | Traits | Identifier | Hint | User Input Labels |
-| ------- | ------------- | ----- | ----- | ------ | ---------- | ---- | ----------------- |
-| `<View accessible={true} accessibilityRole="checkbox" accessibilityState={{ checked: true }} />` | "checkbox, checked" | (none) | checkbox, checked | (empty) | (none) | (none) | (empty array) |
-| `<View accessible={true} accessibilityRole="checkbox" accessibilityState={{ checked: 'mixed' }} />` | "checkbox, mixed" | (none) | checkbox, mixed | (empty) | (none) | (none) | (empty array) |
-| `<View accessible={true} accessibilityRole="checkbox" accessibilityState={{ checked: false }} />` | "checkbox, not checked" | (none) | checkbox, not checked | (empty) | (none) | (none) | (empty array) |
-| `<View accessible={true} accessibilityRole="checkbox" accessibilityState={{}} />` | "checkbox" | (none) | checkbox | (empty) | (none) | (none) | (empty array) |
-| `<View accessible={true} accessibilityRole="checkbox" />` | "checkbox" | (none) | checkbox | (empty) | (none) | (none) | (empty array) |
 
