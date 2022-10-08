@@ -1,5 +1,7 @@
 # Accessibility State
-## iOS
+
+## `checked` state
+### iOS
 
 | Control | Screen Reader | Label | Value | Traits | Identifier | Hint | User Input Labels |
 | ------- | ------------- | ----- | ----- | ------ | ---------- | ---- | ----------------- |
@@ -9,7 +11,7 @@
 | `<View accessible={true} accessibilityRole="checkbox" accessibilityState={{}} />` | "checkbox" | (none) | checkbox | (empty) | (none) | (none) | (empty array) |
 | `<View accessible={true} accessibilityRole="checkbox" />` | "checkbox" | (none) | checkbox | (empty) | (none) | (none) | (empty array) |
 
-## Android
+### Android
 
 | Control | Screen Reader |
 | ------- | ------------- |
@@ -19,6 +21,28 @@
 | `<View accessible={true} accessibilityRole="checkbox" accessibilityState={{}} />` | "checkbox" |
 | `<View accessible={true} accessibilityRole="checkbox" />` | "checkbox" |
 
-Findings:
+### Findings
 * Android & iOS behave quite consistently between the cases
 * lack of `checked` state is treated differently than `checked: false`
+
+## `disabled` state
+### iOS
+
+| Control | Screen Reader | Label | Value | Traits | Identifier | Hint | User Input Labels |
+| ------- | ------------- | ----- | ----- | ------ | ---------- | ---- | ----------------- |
+| `<View accessible={true} accessibilityRole="button" accessibilityState={{ disabled: true }}` | "button, not enabled" | (none) | (none) | Button, Not Enabled | (none) | (none) | Button |
+| `<View accessible={true} accessibilityRole="button" accessibilityState={{ disabled: false }}` | "button" | (none) | (none) | Button | (none) | (none) | Button |
+| `<View accessible={true} accessibilityRole="button" accessibilityState={{}}` | "button" | (none) | (none) | Button | (none) | (none) | Button |
+| `<View accessible={true} accessibilityRole="button"` | "button" | (none) | (none) | Button | (none) | (none) | Button |
+
+### Android
+| Control | Screen Reader |
+| ------- | ------------- |
+| `<View accessible={true} accessibilityRole="button" accessibilityState={{ disabled: true }}` | "button, disabled" |
+| `<View accessible={true} accessibilityRole="button" accessibilityState={{ disabled: false }}` | "button, double tap to activate" |
+| `<View accessible={true} accessibilityRole="button" accessibilityState={{}}` | "button, double tap to activate" |
+| `<View accessible={true} accessibilityRole="button"` | "button, double tap to activate" |
+
+### Findings
+* Android & iOS behave quite consistently between the cases
+* lack of `disabled` state is treated the same as `disabled: false`
