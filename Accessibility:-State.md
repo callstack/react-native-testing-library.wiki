@@ -46,3 +46,12 @@
 ### Findings
 * Android & iOS behave quite consistently between the cases
 * lack of `disabled` state is treated the same as `disabled: false`
+
+# `busy` state
+TODO: perform full check. Quick check showed that on iOS lack of `busy` state is treated the same as `busy: false`
+
+# `selected` state
+TODO: perform full check. Quick check showed that on iOS lack of `selected` state is treated the same as `selected: false`
+
+# `expanded` state
+TODO: perform full check. Quick check showed that on iOS lack of `expanded` state is treated differently than `expanded: false`
