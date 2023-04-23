@@ -2,7 +2,7 @@
 
 ## Effects of `editable={false}` prop
 
-### Scenario:
+### Setup
 
 ```
 <TextInput
@@ -18,7 +18,7 @@
 />
 ```
 
-Steps:
+### Steps
 1. Press `TextInput`
 
 
