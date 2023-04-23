@@ -1,4 +1,4 @@
-# Effects of `editable={false}` prop
+# Impact of `editable={false}` prop
 
 **Setup:**
 
