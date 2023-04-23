@@ -2,7 +2,7 @@
 
 ## Effects of `editable={false}` prop
 
-### Setup
+#### Setup
 
 ```
 <TextInput
