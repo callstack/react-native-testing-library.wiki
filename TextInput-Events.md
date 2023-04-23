@@ -1,4 +1,4 @@
-## Text Input events
+# Text Input events
 
 ## Effects of `editable={false}` prop
 
