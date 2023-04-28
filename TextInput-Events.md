@@ -67,7 +67,49 @@ LOG  Event: blur {"eventCount": 4, "target": 75, "text": "Test"}
 ```
 
 Android:
-TODO
+```
+LOG  Event: pressIn {"changedTouches": [[Circular]], "identifier": 0, "locationX": 160, "locationY": 40.3636360168457, "pageX": 180, "pageY": 140.36363220214844, "target": 53, "targetSurface": -1, "timestamp": 10290805, "touches": [[Circular]]}
+LOG  Event: focus {"target": 53}
+LOG  Event: pressOut {"changedTouches": [[Circular]], "identifier": 0, "locationX": 160, "locationY": 40.3636360168457, "pageX": 180, "pageY": 140.36363220214844, "target": 53, "targetSurface": -1, "timestamp": 10290861, "touches": []}
+
+LOG  Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 53, "text": "T"}
+LOG  Event: change {"eventCount": 2, "target": 53, "text": "T"}
+LOG  Event: changeText T
+LOG  Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 53, "text": "T"}
+LOG  Event: selectionChange {"selection": {"end": 1, "start": 1}}
+LOG  Event: keyPress {"key": "T"}
+
+LOG  Event: textInput {"previousText": "T", "range": {"end": 1, "start": 0}, "target": 53, "text": "Te"}
+LOG  Event: change {"eventCount": 4, "target": 53, "text": "Te"}
+LOG  Event: changeText Te
+LOG  Event: textInput {"previousText": "T", "range": {"end": 1, "start": 0}, "target": 53, "text": "Te"}
+LOG  Event: selectionChange {"selection": {"end": 2, "start": 2}}
+LOG  Event: keyPress {"key": "e"}
+
+LOG  Event: textInput {"previousText": "Te", "range": {"end": 2, "start": 0}, "target": 53, "text": "Tes"}
+LOG  Event: change {"eventCount": 6, "target": 53, "text": "Tes"}
+LOG  Event: changeText Tes
+LOG  Event: textInput {"previousText": "Te", "range": {"end": 2, "start": 0}, "target": 53, "text": "Tes"}
+LOG  Event: selectionChange {"selection": {"end": 3, "start": 3}}
+LOG  Event: keyPress {"key": "s"}
+
+LOG  Event: textInput {"previousText": "Tes", "range": {"end": 3, "start": 0}, "target": 53, "text": "Test"}
+LOG  Event: change {"eventCount": 8, "target": 53, "text": "Test"}
+LOG  Event: changeText Test
+LOG  Event: textInput {"previousText": "Tes", "range": {"end": 3, "start": 0}, "target": 53, "text": "Test"}
+LOG  Event: selectionChange {"selection": {"end": 4, "start": 4}}
+LOG  Event: keyPress {"key": "t"}
+
+LOG  Event: submitEditing {"target": 53, "text": "Test"}
+LOG  Event: blur {"target": 53}
+```
+
+**Notes:**
+Sequence of events on focusing both platforms is the same: `pressIn` - `focus` - `pressOut`
+Sequence of events on pressing Enter on both platforms is the same: `submitEditing` - `blur`
+Sequence of events of typing is different:
+ - iOS: `keyPress` - `textInput` - `change` - `changeText` - `selectionChange` - `contentSizeChange`
+ - Android: `textInput` - `change` - `changeText` - `textInput` - `selectionChange` - `keyPress`
 
 # Impact of `editable={false}` prop
 
