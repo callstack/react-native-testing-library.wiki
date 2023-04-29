@@ -1,4 +1,4 @@
-# Typical Flow
+# Single Line - basic flow
 
 RN version: 0.71.6
 
