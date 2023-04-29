@@ -1,5 +1,7 @@
 # Typical Flow
 
+RN version: 0.71.6
+
 **Setup:**
 ```
 <TextInput
@@ -105,11 +107,14 @@ LOG  Event: blur {"target": 53}
 ```
 
 **Notes:**
-Sequence of events on focusing both platforms is the same: `pressIn` - `focus` - `pressOut`
-Sequence of events on pressing Enter on both platforms is the same: `submitEditing` - `blur`
-Sequence of events of typing is different:
+* Sequence of events on focusing both platforms is the same: `pressIn` - `focus` - `pressOut`
+* Sequence of events on pressing Enter on both platforms is the same: `submitEditing` - `blur`
+* Sequence of events of typing is different:
  - iOS: `keyPress` - `textInput` - `change` - `changeText` - `selectionChange` - `contentSizeChange`
  - Android: `textInput` - `change` - `changeText` - `textInput` - `selectionChange` - `keyPress`
+* In case of tapping on another focusable element, the `submitEditing` is not emitted
+* In case of unmanaged `TextInput` (i.e. no `value` prop being passed) the events are the same on Android (TODO: confirm on iOS)
+
 
 # Impact of `editable={false}` prop
 
