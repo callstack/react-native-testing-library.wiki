@@ -7,19 +7,22 @@ RN version: 0.71.6
 <TextInput
   style={styles.textInput}
   value={value}
-  onChangeText={handleChangeText}
   editable={true}
+  returnKeyType="next"
+  onChangeText={handleChangeText}
   onPressIn={handlePressIn}
   onPressOut={handlePressOut}
   onFocus={handleFocus}
   onBlur={handleBlur}
   onChange={handleChange}
+  onEndEditing={handleEndEditing}
   onSubmitEditing={handleSubmitEditing}
   onKeyPress={handleKeyPress}
   onTextInput={handleTextInput}
   onSelectionChange={handleSelectionChange}
   onContentSizeChange={handleContentSizeChange}
 />
+
 ```
 
 **Steps:**
@@ -32,9 +35,9 @@ RN version: 0.71.6
 iOS:
 
 ```
-LOG  Event: pressIn {"changedTouches": [[Circular]], "identifier": 1, "locationX": 253, "locationY": 30.333328247070312, "pageX": 273, "pageY": 141.3333282470703, "target": 75, "timestamp": 875928682.0450834, "touches": [[Circular]]}
+LOG  Event: pressIn {"changedTouches": [[Circular]], "identifier": 1, "locationX": 153, "locationY": 10.333328247070312, "pageX": 173, "pageY": 121.33332824707031, "target": 75, "timestamp": 975406399.731625, "touches": [[Circular]]}
 LOG  Event: focus {"eventCount": 0, "target": 75, "text": ""}
-LOG  Event: pressOut {"changedTouches": [[Circular]], "identifier": 1, "locationX": 253, "locationY": 30.333328247070312, "pageX": 273, "pageY": 141.3333282470703, "target": 75, "timestamp": 875928744.7620833, "touches": []}
+LOG  Event: pressOut {"changedTouches": [[Circular]], "identifier": 1, "locationX": 153, "locationY": 10.333328247070312, "pageX": 173, "pageY": 121.33332824707031, "target": 75, "timestamp": 975406478.905625, "touches": []}
 
 LOG  Event: keyPress {"eventCount": 0, "key": "T", "target": 75}
 LOG  Event: textInput {"eventCount": 0, "previousText": "", "range": {"end": 0, "start": 0}, "target": 75, "text": "T"}
@@ -65,14 +68,15 @@ LOG  Event: selectionChange {"selection": {"end": 4, "start": 4}, "target": 75}
 LOG  Event: contentSizeChange {"contentSize": {"height": 21.666666666666668, "width": 34}, "target": 75}
 
 LOG  Event: submitEditing {"eventCount": 4, "target": 75, "text": "Test"}
+LOG  Event: endEditing {"eventCount": 4, "target": 75, "text": "Test"}
 LOG  Event: blur {"eventCount": 4, "target": 75, "text": "Test"}
 ```
 
 Android:
 ```
-LOG  Event: pressIn {"changedTouches": [[Circular]], "identifier": 0, "locationX": 160, "locationY": 40.3636360168457, "pageX": 180, "pageY": 140.36363220214844, "target": 53, "targetSurface": -1, "timestamp": 10290805, "touches": [[Circular]]}
+LOG  Event: pressIn {"changedTouches": [[Circular]], "identifier": 0, "locationX": 80.36363983154297, "locationY": 29.090909957885742, "pageX": 100.36363983154297, "pageY": 129.09091186523438, "target": 53, "targetSurface": -1, "timestamp": 107060200, "touches": [[Circular]]}
 LOG  Event: focus {"target": 53}
-LOG  Event: pressOut {"changedTouches": [[Circular]], "identifier": 0, "locationX": 160, "locationY": 40.3636360168457, "pageX": 180, "pageY": 140.36363220214844, "target": 53, "targetSurface": -1, "timestamp": 10290861, "touches": []}
+LOG  Event: pressOut {"changedTouches": [[Circular]], "identifier": 0, "locationX": 80.36363983154297, "locationY": 29.090909957885742, "pageX": 100.36363983154297, "pageY": 129.09091186523438, "target": 53, "targetSurface": -1, "timestamp": 107060255, "touches": []}
 
 LOG  Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 53, "text": "T"}
 LOG  Event: change {"eventCount": 2, "target": 53, "text": "T"}
@@ -80,22 +84,22 @@ LOG  Event: changeText T
 LOG  Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 53, "text": "T"}
 LOG  Event: selectionChange {"selection": {"end": 1, "start": 1}}
 LOG  Event: keyPress {"key": "T"}
-
 LOG  Event: textInput {"previousText": "T", "range": {"end": 1, "start": 0}, "target": 53, "text": "Te"}
+
 LOG  Event: change {"eventCount": 4, "target": 53, "text": "Te"}
 LOG  Event: changeText Te
 LOG  Event: textInput {"previousText": "T", "range": {"end": 1, "start": 0}, "target": 53, "text": "Te"}
 LOG  Event: selectionChange {"selection": {"end": 2, "start": 2}}
 LOG  Event: keyPress {"key": "e"}
-
 LOG  Event: textInput {"previousText": "Te", "range": {"end": 2, "start": 0}, "target": 53, "text": "Tes"}
+
 LOG  Event: change {"eventCount": 6, "target": 53, "text": "Tes"}
 LOG  Event: changeText Tes
 LOG  Event: textInput {"previousText": "Te", "range": {"end": 2, "start": 0}, "target": 53, "text": "Tes"}
 LOG  Event: selectionChange {"selection": {"end": 3, "start": 3}}
 LOG  Event: keyPress {"key": "s"}
-
 LOG  Event: textInput {"previousText": "Tes", "range": {"end": 3, "start": 0}, "target": 53, "text": "Test"}
+
 LOG  Event: change {"eventCount": 8, "target": 53, "text": "Test"}
 LOG  Event: changeText Test
 LOG  Event: textInput {"previousText": "Tes", "range": {"end": 3, "start": 0}, "target": 53, "text": "Test"}
@@ -104,15 +108,18 @@ LOG  Event: keyPress {"key": "t"}
 
 LOG  Event: submitEditing {"target": 53, "text": "Test"}
 LOG  Event: blur {"target": 53}
+LOG  Event: endEditing {"target": 53, "text": "Test"}
 ```
 
 **Notes:**
 * Sequence of events on focusing both platforms is the same: `pressIn` - `focus` - `pressOut`
-* Sequence of events on pressing Enter on both platforms is the same: `submitEditing` - `blur`
+* Sequence of events on pressing Enter on both platforms is slightly:
+ - iOS: `submitEditing` - `endEditing` - `blur`
+ - Android: `submitEditing` - `blur` - `endEditing`
 * Sequence of events of typing is different:
  - iOS: `keyPress` - `textInput` - `change` - `changeText` - `selectionChange` - `contentSizeChange`
  - Android: `textInput` - `change` - `changeText` - `textInput` - `selectionChange` - `keyPress`
-* The `submitEditing` event is only emitted if user presses done/next/etc field, n case of tapping on another focusable element it is not emitted
+* The `submitEditing` event is only emitted if user presses done/next/etc field, but not in case of tapping on another focusable element
 * In case of unmanaged `TextInput` (i.e. no `value` prop being passed) the events are the same on Android (TODO: confirm on iOS)
 
 
