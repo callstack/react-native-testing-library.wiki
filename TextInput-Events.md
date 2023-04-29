@@ -182,6 +182,48 @@ RN version: 0.71.6
 3. Press "return" to close the keyboard
 
 **Output:**
+
+iOS:
+
+```
+LOG  Event: pressIn {"changedTouches": [[Circular]], "identifier": 1, "locationX": 107, "locationY": 12, "pageX": 127, "pageY": 123, "target": 75, "timestamp": 967401529.229625, "touches": [[Circular]]}
+LOG  Event: focus {"eventCount": 0, "target": 75, "text": "AAAA"}
+LOG  Event: pressOut {"changedTouches": [[Circular]], "identifier": 1, "locationX": 107, "locationY": 12, "pageX": 127, "pageY": 123, "target": 75, "timestamp": 967401608.349625, "touches": []}
+
+LOG  Event: keyPress {"eventCount": 0, "key": "t", "target": 75}
+LOG  Event: textInput {"eventCount": 0, "previousText": "AAAA", "range": {"end": 4, "start": 4}, "target": 75, "text": "t"}
+LOG  Event: change {"eventCount": 1, "target": 75, "text": "AAAAt"}
+LOG  Event: changeText AAAAt
+LOG  Event: selectionChange {"selection": {"end": 5, "start": 5}, "target": 75}
+LOG  Event: contentSizeChange {"contentSize": {"height": 21.666666666666668, "width": 52.333333333333336}, "target": 75}
+LOG  Event: contentSizeChange {"contentSize": {"height": 21.666666666666668, "width": 46.666666666666664}, "target": 75}
+
+LOG  Event: keyPress {"eventCount": 1, "key": "e", "target": 75}
+LOG  Event: textInput {"eventCount": 1, "previousText": "AAAA", "range": {"end": 4, "start": 4}, "target": 75, "text": "e"}
+LOG  Event: change {"eventCount": 2, "target": 75, "text": "AAAAe"}
+LOG  Event: changeText AAAAe
+LOG  Event: contentSizeChange {"contentSize": {"height": 21.666666666666668, "width": 56}, "target": 75}
+LOG  Event: contentSizeChange {"contentSize": {"height": 21.666666666666668, "width": 46.666666666666664}, "target": 75}
+
+LOG  Event: keyPress {"eventCount": 2, "key": "s", "target": 75}
+LOG  Event: textInput {"eventCount": 2, "previousText": "AAAA", "range": {"end": 4, "start": 4}, "target": 75, "text": "s"}
+LOG  Event: change {"eventCount": 3, "target": 75, "text": "AAAAs"}
+LOG  Event: changeText AAAAs
+LOG  Event: contentSizeChange {"contentSize": {"height": 21.666666666666668, "width": 55.666666666666664}, "target": 75}
+LOG  Event: contentSizeChange {"contentSize": {"height": 21.666666666666668, "width": 46.666666666666664}, "target": 75}
+
+LOG  Event: keyPress {"eventCount": 3, "key": "t", "target": 75}
+LOG  Event: textInput {"eventCount": 3, "previousText": "AAAA", "range": {"end": 4, "start": 4}, "target": 75, "text": "t"}
+LOG  Event: change {"eventCount": 4, "target": 75, "text": "AAAAt"}
+LOG  Event: changeText AAAAt
+LOG  Event: contentSizeChange {"contentSize": {"height": 21.666666666666668, "width": 52.333333333333336}, "target": 75}
+LOG  Event: contentSizeChange {"contentSize": {"height": 21.666666666666668, "width": 46.666666666666664}, "target": 75}
+
+LOG  Event: submitEditing {"eventCount": 4, "target": 75, "text": "AAAA"}
+LOG  Event: blur {"eventCount": 4, "target": 75, "text": "AAAA"}
+```
+
+
 Android:
 ```
 LOG  Event: pressIn {"changedTouches": [[Circular]], "identifier": 0, "locationX": 94.18181610107422, "locationY": 22.18181800842285, "pageX": 114.18181610107422, "pageY": 122.18181610107422, "target": 53, "targetSurface": -1, "timestamp": 91073165, "touches": [[Circular]]}
