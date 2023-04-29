@@ -150,3 +150,77 @@ Android:
 ```
 (No events logged)
 ```
+
+# Managed TextInput rejecting changes
+
+RN version: 0.71.6
+
+**Setup:**
+
+```
+<TextInput
+  style={styles.textInput}
+  value="AAAA"
+  editable={true}
+  onPressIn={handlePressIn}
+  onPressOut={handlePressOut}
+  onFocus={handleFocus}
+  onBlur={handleBlur}
+  onChange={handleChange}
+  onChangeText={handleChangeText}
+  onSubmitEditing={handleSubmitEditing}
+  onKeyPress={handleKeyPress}
+  onTextInput={handleTextInput}
+  onSelectionChange={handleSelectionChange}
+  onContentSizeChange={handleContentSizeChange}
+/>
+```
+
+**Steps:**
+1. Press on the text input
+2. Type "Test" using on screen keyboard
+3. Press "return" to close the keyboard
+
+**Output:**
+Android:
+```
+LOG  Event: pressIn {"changedTouches": [[Circular]], "identifier": 0, "locationX": 94.18181610107422, "locationY": 22.18181800842285, "pageX": 114.18181610107422, "pageY": 122.18181610107422, "target": 53, "targetSurface": -1, "timestamp": 91073165, "touches": [[Circular]]}
+LOG  Event: focus {"target": 53}
+LOG  Event: selectionChange {"selection": {"end": 4, "start": 4}}
+LOG  Event: pressOut {"changedTouches": [[Circular]], "identifier": 0, "locationX": 94.18181610107422, "locationY": 22.18181800842285, "pageX": 114.18181610107422, "pageY": 122.18181610107422, "target": 53, "targetSurface": -1, "timestamp": 91073239, "touches": []}
+
+LOG  Event: textInput {"previousText": "AAAA", "range": {"end": 4, "start": 0}, "target": 53, "text": "AAAAT"}
+LOG  Event: change {"eventCount": 2, "target": 53, "text": "AAAAT"}
+LOG  Event: changeText AAAAT
+LOG  Event: textInput {"previousText": "AAAA", "range": {"end": 4, "start": 0}, "target": 53, "text": "AAAAT"}
+LOG  Event: selectionChange {"selection": {"end": 5, "start": 5}}
+LOG  Event: keyPress {"key": "T"}
+LOG  Event: selectionChange {"selection": {"end": 4, "start": 4}}
+
+LOG  Event: textInput {"previousText": "AAAA", "range": {"end": 4, "start": 0}, "target": 53, "text": "AAAAe"}
+LOG  Event: change {"eventCount": 4, "target": 53, "text": "AAAAe"}
+LOG  Event: changeText AAAAe
+LOG  Event: textInput {"previousText": "AAAA", "range": {"end": 4, "start": 0}, "target": 53, "text": "AAAAe"}
+LOG  Event: selectionChange {"selection": {"end": 5, "start": 5}}
+LOG  Event: keyPress {"key": "e"}
+LOG  Event: selectionChange {"selection": {"end": 4, "start": 4}}
+
+LOG  Event: textInput {"previousText": "AAAA", "range": {"end": 4, "start": 0}, "target": 53, "text": "AAAAs"}
+LOG  Event: change {"eventCount": 6, "target": 53, "text": "AAAAs"}
+LOG  Event: changeText AAAAs
+LOG  Event: textInput {"previousText": "AAAA", "range": {"end": 4, "start": 0}, "target": 53, "text": "AAAAs"}
+LOG  Event: selectionChange {"selection": {"end": 5, "start": 5}}
+LOG  Event: keyPress {"key": "s"}
+LOG  Event: selectionChange {"selection": {"end": 4, "start": 4}}
+
+LOG  Event: textInput {"previousText": "AAAA", "range": {"end": 4, "start": 0}, "target": 53, "text": "AAAAt"}
+LOG  Event: change {"eventCount": 8, "target": 53, "text": "AAAAt"}
+LOG  Event: changeText AAAAt
+LOG  Event: textInput {"previousText": "AAAA", "range": {"end": 4, "start": 0}, "target": 53, "text": "AAAAt"}
+LOG  Event: selectionChange {"selection": {"end": 5, "start": 5}}
+LOG  Event: keyPress {"key": "t"}
+LOG  Event: selectionChange {"selection": {"end": 4, "start": 4}}
+
+LOG  Event: submitEditing {"target": 53, "text": "AAAA"}
+LOG  Event: blur {"target": 53}
+```
