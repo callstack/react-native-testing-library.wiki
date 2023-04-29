@@ -112,7 +112,7 @@ LOG  Event: blur {"target": 53}
 * Sequence of events of typing is different:
  - iOS: `keyPress` - `textInput` - `change` - `changeText` - `selectionChange` - `contentSizeChange`
  - Android: `textInput` - `change` - `changeText` - `textInput` - `selectionChange` - `keyPress`
-* In case of tapping on another focusable element, the `submitEditing` is not emitted
+* The `submitEditing` event is only emitted if user presses done/next/etc field, n case of tapping on another focusable element it is not emitted
 * In case of unmanaged `TextInput` (i.e. no `value` prop being passed) the events are the same on Android (TODO: confirm on iOS)
 
 
