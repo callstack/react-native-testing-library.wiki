@@ -7,8 +7,6 @@ RN version: 0.71.6
 <TextInput
   style={styles.textInput}
   value={value}
-  editable={true}
-  returnKeyType="next"
   onChangeText={handleChangeText}
   onPressIn={handlePressIn}
   onPressOut={handlePressOut}
@@ -122,6 +120,50 @@ LOG  Event: endEditing {"target": 53, "text": "Test"}
 * The `submitEditing` event is only emitted if user presses done/next/etc field, but not in case of tapping on another focusable element
 * In case of unmanaged `TextInput` (i.e. no `value` prop being passed) the events are the same on Android (TODO: confirm on iOS)
 
+# Mutli-Line - basic flow
+
+RN version: 0.71.6
+
+**Setup:**
+```
+<TextInput
+  style={styles.textInput}
+  value={value}
+  mutliline={true}
+  onChangeText={handleChangeText}
+  onPressIn={handlePressIn}
+  onPressOut={handlePressOut}
+  onFocus={handleFocus}
+  onBlur={handleBlur}
+  onChange={handleChange}
+  onEndEditing={handleEndEditing}
+  onSubmitEditing={handleSubmitEditing}
+  onKeyPress={handleKeyPress}
+  onTextInput={handleTextInput}
+  onSelectionChange={handleSelectionChange}
+  onContentSizeChange={handleContentSizeChange}
+/>
+
+```
+
+**Steps:**
+1. Press on the text input
+2. Type "AB\nCD" using on screen keyboard
+3. Press "return" to close the keyboard
+
+**Output:**
+
+iOS:
+
+```
+```
+
+Android:
+```
+```
+
+**Notes:**
+TODO
 
 # Impact of `editable={false}` prop
 
