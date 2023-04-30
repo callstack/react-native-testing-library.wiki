@@ -160,6 +160,48 @@ iOS:
 
 Android:
 ```
+LOG  Event: pressIn {"changedTouches": [[Circular]], "identifier": 0, "locationX": 257.4545593261719, "locationY": 33.09090805053711, "pageX": 277.4545593261719, "pageY": 133.09091186523438, "target": 53, "targetSurface": -1, "timestamp": 168170420, "touches": [[Circular]]}
+LOG  Event: focus {"target": 53}
+LOG  Event: pressOut {"changedTouches": [[Circular]], "identifier": 0, "locationX": 257.4545593261719, "locationY": 33.818180084228516, "pageX": 277.4545593261719, "pageY": 133.81817626953125, "target": 53, "targetSurface": -1, "timestamp": 168170514, "touches": []}
+
+LOG  Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 53, "text": "A"}
+LOG  Event: change {"eventCount": 2, "target": 53, "text": "A"}
+LOG  Event: changeText A
+LOG  Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 53, "text": "A"}
+LOG  Event: selectionChange {"selection": {"end": 1, "start": 1}}
+LOG  Event: keyPress {"key": "A"}
+
+LOG  Event: textInput {"previousText": "A", "range": {"end": 1, "start": 0}, "target": 53, "text": "AB"}
+LOG  Event: change {"eventCount": 4, "target": 53, "text": "AB"}
+LOG  Event: changeText AB
+LOG  Event: textInput {"previousText": "A", "range": {"end": 1, "start": 0}, "target": 53, "text": "AB"}
+LOG  Event: selectionChange {"selection": {"end": 2, "start": 2}}
+LOG  Event: keyPress {"key": "B"}
+
+// Enter
+LOG  Event: textInput {"previousText": "AB", "range": {"end": 2, "start": 0}, "target": 53, "text": "AB\n"}
+LOG  Event: contentSizeChange {"contentSize": {"height": 61.45454406738281, "width": 352.7272644042969}, "target": 53}
+LOG  Event: change {"eventCount": 6, "target": 53, "text": "AB\n"}
+LOG  Event: changeText AB
+LOG  Event: textInput {"previousText": "AB", "range": {"end": 2, "start": 0}, "target": 53, "text": "AB\n"}
+LOG  Event: selectionChange {"selection": {"end": 3, "start": 3}}
+
+LOG  Event: textInput {"previousText": "", "range": {"end": 3, "start": 3}, "target": 53, "text": "C"}
+LOG  Event: change {"eventCount": 8, "target": 53, "text": "AB\nC"}
+LOG  Event: changeText AB\nC
+LOG  Event: textInput {"previousText": "", "range": {"end": 3, "start": 3}, "target": 53, "text": "C"}
+LOG  Event: selectionChange {"selection": {"end": 4, "start": 4}}
+LOG  Event: keyPress {"key": "C"}
+
+LOG  Event: textInput {"previousText": "C", "range": {"end": 4, "start": 3}, "target": 53, "text": "CD"}
+LOG  Event: change {"eventCount": 10, "target": 53, "text": "AB\nCD"}
+LOG  Event: changeText AB\nCD
+LOG  Event: textInput {"previousText": "C", "range": {"end": 4, "start": 3}, "target": 53, "text": "CD"}
+LOG  Event: selectionChange {"selection": {"end": 5, "start": 5}}
+LOG  Event: keyPress {"key": "D"}
+
+LOG  Event: blur {"target": 53}
+LOG  Event: endEditing {"target": 53, "text": "AB\nCD"}
 ```
 
 **Notes:**
