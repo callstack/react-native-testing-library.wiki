@@ -112,11 +112,11 @@ LOG  Event: endEditing {"target": 53, "text": "Test"}
 **Notes:**
 * Sequence of events on focusing both platforms is the same: `pressIn` - `focus` - `pressOut`
 * Sequence of events on pressing Enter on both platforms is slightly:
- - iOS: `submitEditing` - `endEditing` - `blur`
- - Android: `submitEditing` - `blur` - `endEditing`
+  - iOS: `submitEditing` - `endEditing` - `blur`
+  - Android: `submitEditing` - `blur` - `endEditing`
 * Sequence of events of typing is different:
- - iOS: `keyPress` - `textInput` - `change` - `changeText` - `selectionChange` - `contentSizeChange`
- - Android: `textInput` - `change` - `changeText` - `textInput` - `selectionChange` - `keyPress`
+  - iOS: `keyPress` - `textInput` - `change` - `changeText` - `selectionChange` - `contentSizeChange`
+  - Android: `textInput` - `change` - `changeText` - `textInput` - `selectionChange` - `keyPress`
 * The `submitEditing` event is only emitted if user presses done/next/etc field, but not in case of tapping on another focusable element
 * In case of unmanaged `TextInput` (i.e. no `value` prop being passed) the events are the same on Android (TODO: confirm on iOS)
 
@@ -248,11 +248,11 @@ LOG  Event: endEditing {"target": 53, "text": "AB\nCD"}
 **Notes:**
 * Sequence of events on focusing both platforms is the same: `pressIn` - `focus` - `pressOut`
 * Sequence of events on pressing Enter on both platforms is slightly:
- - iOS: `endEditing` - `blur`
- - Android: `blur` - `endEditing`
+  - iOS: `endEditing` - `blur`
+  - Android: `blur` - `endEditing`
 * Sequence of events of typing is different:
- - iOS: `keyPress` - `textInput` - `change` - `changeText` - `selectionChange` - `contentSizeChange` (when it actually changes)
- - Android: `textInput` - `contentSizeChange` (only for Enter) - `change` - `changeText` - `textInput` - `selectionChange` - `keyPress` (not for Enter)
+  - iOS: `keyPress` - `textInput` - `change` - `changeText` - `selectionChange` - `contentSizeChange` (when it actually changes)
+  - Android: `textInput` - `contentSizeChange` (only for Enter) - `change` - `changeText` - `textInput` - `selectionChange` - `keyPress` (not for Enter)
 * The `submitEditing` event is only emitted if user presses done/next/etc field, but not in case of tapping on another focusable element
 
 # Impact of `editable={false}` prop
