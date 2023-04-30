@@ -182,8 +182,7 @@ LOG  Event: selectionChange {"selection": {"end": 3, "start": 3}, "target": 75}
 LOG  Event: contentSizeChange {"contentSize": {"height": 43, "width": 23.333333333333332}, "target": 75}
 
 LOG  Event: keyPress {"eventCount": 3, "key": "C", "target": 75}
-LOG  Event: textInput {"eventCount": 3, "previousText": "AB
-", "range": {"end": 3, "start": 3}, "target": 75, "text": "C"}
+LOG  Event: textInput {"eventCount": 3, "previousText": "AB\n", "range": {"end": 3, "start": 3}, "target": 75, "text": "C"}
 LOG  Event: change {"eventCount": 4, "target": 75, "text": "AB\nC"}
 LOG  Event: changeText AB\nC
 LOG  Event: selectionChange {"selection": {"end": 4, "start": 4}, "target": 75}
@@ -247,7 +246,14 @@ LOG  Event: endEditing {"target": 53, "text": "AB\nCD"}
 ```
 
 **Notes:**
-TODO
+* Sequence of events on focusing both platforms is the same: `pressIn` - `focus` - `pressOut`
+* Sequence of events on pressing Enter on both platforms is slightly:
+ - iOS: `endEditing` - `blur`
+ - Android: `blur` - `endEditing`
+* Sequence of events of typing is different:
+ - iOS: `keyPress` - `textInput` - `change` - `changeText` - `selectionChange` - `contentSizeChange` (when it actually changes)
+ - Android: `textInput` - `contentSizeChange` (only for Enter) - `change` - `changeText` - `textInput` - `selectionChange` - `keyPress` (not for Enter)
+* The `submitEditing` event is only emitted if user presses done/next/etc field, but not in case of tapping on another focusable element
 
 # Impact of `editable={false}` prop
 
