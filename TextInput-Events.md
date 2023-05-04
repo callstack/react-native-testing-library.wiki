@@ -82,22 +82,22 @@ LOG  Event: changeText T
 LOG  Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 53, "text": "T"}
 LOG  Event: selectionChange {"selection": {"end": 1, "start": 1}}
 LOG  Event: keyPress {"key": "T"}
-LOG  Event: textInput {"previousText": "T", "range": {"end": 1, "start": 0}, "target": 53, "text": "Te"}
 
+LOG  Event: textInput {"previousText": "T", "range": {"end": 1, "start": 0}, "target": 53, "text": "Te"}
 LOG  Event: change {"eventCount": 4, "target": 53, "text": "Te"}
 LOG  Event: changeText Te
 LOG  Event: textInput {"previousText": "T", "range": {"end": 1, "start": 0}, "target": 53, "text": "Te"}
 LOG  Event: selectionChange {"selection": {"end": 2, "start": 2}}
 LOG  Event: keyPress {"key": "e"}
-LOG  Event: textInput {"previousText": "Te", "range": {"end": 2, "start": 0}, "target": 53, "text": "Tes"}
 
+LOG  Event: textInput {"previousText": "Te", "range": {"end": 2, "start": 0}, "target": 53, "text": "Tes"}
 LOG  Event: change {"eventCount": 6, "target": 53, "text": "Tes"}
 LOG  Event: changeText Tes
 LOG  Event: textInput {"previousText": "Te", "range": {"end": 2, "start": 0}, "target": 53, "text": "Tes"}
 LOG  Event: selectionChange {"selection": {"end": 3, "start": 3}}
 LOG  Event: keyPress {"key": "s"}
-LOG  Event: textInput {"previousText": "Tes", "range": {"end": 3, "start": 0}, "target": 53, "text": "Test"}
 
+LOG  Event: textInput {"previousText": "Tes", "range": {"end": 3, "start": 0}, "target": 53, "text": "Test"}
 LOG  Event: change {"eventCount": 8, "target": 53, "text": "Test"}
 LOG  Event: changeText Test
 LOG  Event: textInput {"previousText": "Tes", "range": {"end": 3, "start": 0}, "target": 53, "text": "Test"}
