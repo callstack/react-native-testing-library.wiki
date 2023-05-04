@@ -408,3 +408,53 @@ LOG  Event: selectionChange {"selection": {"end": 4, "start": 4}}
 LOG  Event: submitEditing {"target": 53, "text": "AAAA"}
 LOG  Event: blur {"target": 53}
 ```
+
+# Using backspace
+
+Android:
+```
+Event: pressIn {"changedTouches": [[Circular]], "identifier": 0, "locationX": 54.54545593261719, "locationY": 20, "pageX": 74.54545593261719, "pageY": 120, "target": 83, "targetSurface": -1, "timestamp": 542793523, "touches": [[Circular]]}
+Event: focus {"target": 83}
+Event: pressOut {"changedTouches": [[Circular]], "identifier": 0, "locationX": 54.54545593261719, "locationY": 20, "pageX": 74.54545593261719, "pageY": 120, "target": 83, "targetSurface": -1, "timestamp": 542793571, "touches": []}
+
+Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 83, "text": "A"}
+Event: change {"eventCount": 2, "target": 83, "text": "A"}
+Event: changeText A
+Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 83, "text": "A"}
+Event: selectionChange {"selection": {"end": 1, "start": 1}}
+Event: keyPress {"key": "A"}
+
+Event: textInput {"previousText": "A", "range": {"end": 1, "start": 0}, "target": 83, "text": "Ab"}
+Event: change {"eventCount": 4, "target": 83, "text": "Ab"}
+Event: changeText Ab
+Event: textInput {"previousText": "A", "range": {"end": 1, "start": 0}, "target": 83, "text": "Ab"}
+Event: selectionChange {"selection": {"end": 2, "start": 2}}
+Event: keyPress {"key": "b"}
+
+Event: textInput {"previousText": "Ab", "range": {"end": 2, "start": 0}, "target": 83, "text": "A"}
+Event: change {"eventCount": 6, "target": 83, "text": "A"}
+Event: changeText A
+Event: textInput {"previousText": "Ab", "range": {"end": 2, "start": 0}, "target": 83, "text": "A"}
+Event: selectionChange {"selection": {"end": 1, "start": 1}}
+Event: keyPress {"key": "Backspace"}
+
+Event: textInput {"previousText": "A", "range": {"end": 1, "start": 0}, "target": 83, "text": ""}
+Event: change {"eventCount": 8, "target": 83, "text": ""}
+Event: changeText 
+Event: textInput {"previousText": "A", "range": {"end": 1, "start": 0}, "target": 83, "text": ""}
+Event: selectionChange {"selection": {"end": 0, "start": 0}}
+Event: keyPress {"key": "Backspace"}
+Event: contentSizeChange {"contentSize": {"height": 45.818180084228516, "width": 352.7272644042969}, "target": 83}
+
+Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 83, "text": "C"}
+Event: contentSizeChange {"contentSize": {"height": 40.3636360168457, "width": 381316.375}, "target": 83}
+Event: change {"eventCount": 10, "target": 83, "text": "C"}
+Event: changeText C
+Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 83, "text": "C"}
+Event: selectionChange {"selection": {"end": 1, "start": 1}}
+Event: keyPress {"key": "C"}
+
+Event: submitEditing {"target": 83, "text": "C"}
+Event: blur {"target": 83}
+Event: endEditing {"target": 83, "text": "C"}
+```
