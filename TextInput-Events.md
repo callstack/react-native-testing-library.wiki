@@ -458,3 +458,91 @@ Event: submitEditing {"target": 83, "text": "C"}
 Event: blur {"target": 83}
 Event: endEditing {"target": 83, "text": "C"}
 ```
+
+# Micro & Macro tasks:
+
+## Initial press
+```
+Event: pressIn Object {
+  "changedTouches": Array [
+    [Circular],
+  ],
+  "identifier": 1,
+  "locationX": 89.33332824707031,
+  "locationY": 27.333328247070312,
+  "pageX": 109.33332824707031,
+  "pageY": 138.3333282470703,
+  "target": 149,
+  "timestamp": 233880.94159499998,
+  "touches": Array [
+    [Circular],
+  ],
+}
+ - pressIn (microtask)
+ - pressIn (macrotask)
+Event: focus Object {
+  "eventCount": 0,
+  "target": 149,
+  "text": "",
+}
+ - focus (microtask)
+ - focus (macrotask)
+Event: pressOut Object {
+  "changedTouches": Array [
+    [Circular],
+  ],
+  "identifier": 1,
+  "locationX": 89.33332824707031,
+  "locationY": 27.333328247070312,
+  "pageX": 109.33332824707031,
+  "pageY": 138.3333282470703,
+  "target": 149,
+  "timestamp": 233883.208488,
+  "touches": Array [],
+}
+ - pressOut (microtask)
+ - pressOut (macrotask)
+```
+
+## Typing
+
+```
+Event: keyPress Object {
+  "eventCount": 2,
+  "key": "A",
+  "target": 149,
+}
+ - keyPress (microtask)
+ - keyPress (macrotask)
+Event: textInput Object {
+  "eventCount": 2,
+  "previousText": "",
+  "range": Object {
+    "end": 0,
+    "start": 0,
+  },
+  "target": 149,
+  "text": "A",
+}
+ - textInput (microtask)
+ - textInput (macrotask)
+Event: change Object {
+  "eventCount": 3,
+  "target": 149,
+  "text": "A",
+}
+Event: changeText A
+ - change (microtask)
+ - changeText (microtask)
+Event: selectionChange Object {
+  "selection": Object {
+    "end": 1,
+    "start": 1,
+  },
+  "target": 149,
+}
+ - selectionChange (microtask)
+ - change (macrotask)
+ - changeText (macrotask)
+ - selectionChange (macrotask)
+```
