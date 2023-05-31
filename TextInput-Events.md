@@ -462,6 +462,9 @@ Event: endEditing {"target": 83, "text": "C"}
 # Micro & Macro tasks after events:
 
 ## Initial press
+
+**iOS**
+
 ```
 Event: pressIn Object {
   "changedTouches": Array [
@@ -504,7 +507,12 @@ Event: pressOut Object {
  - pressOut (macrotask)
 ```
 
+**Notes:**
+* each of the initial events: `pressIn`, `focus`, `pressOut` yields for micro and macro task resolution after the event.
+
 ## Typing
+
+**iOS**
 
 ```
 Event: keyPress Object {
@@ -546,3 +554,11 @@ Event: selectionChange Object {
  - changeText (macrotask)
  - selectionChange (macrotask)
 ```
+
+**Notes:**
+**Notes:**
+* each of the events: `keyPress`, `textInput`, etc, yields for micro task resolution after the event.
+* macro task resolution grouped into following grous:
+  * keyPress
+  * textInput
+  * change + changeText + selectionChange
