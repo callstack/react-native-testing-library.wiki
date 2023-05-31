@@ -507,6 +507,99 @@ Event: pressOut Object {
  - pressOut (macrotask)
 ```
 
+**Android**
+
+```
+Event: pressIn Object {
+  "changedTouches": Array [
+    [Circular],
+  ],
+  "identifier": 0,
+  "locationX": 29.997209548950195,
+  "locationY": 29.129465103149414,
+  "pageX": 49.99721145629883,
+  "pageY": 129.1294708251953,
+  "target": 53,
+  "targetSurface": -1,
+  "timestamp": 109739730,
+  "touches": Array [
+    [Circular],
+  ],
+}
+ - pressIn (microtask)
+ - pressIn (macrotask)
+Event: pressOut Object {
+  "changedTouches": Array [
+    [Circular],
+  ],
+  "identifier": 0,
+  "locationX": 29.997209548950195,
+  "locationY": 29.129465103149414,
+  "pageX": 49.99721145629883,
+  "pageY": 129.1294708251953,
+  "target": 53,
+  "targetSurface": -1,
+  "timestamp": 109739916,
+  "touches": Array [],
+}
+ - pressOut (microtask)
+ - pressOut (macrotask)
+Event: focus Object {
+  "target": 53,
+}
+ - focus (microtask)
+ - focus (macrotask)
+```
+
+**Android**
+```
+Event: textInput Object {
+  "previousText": "",
+  "range": Object {
+    "end": 0,
+    "start": 0,
+  },
+  "target": 53,
+  "text": "A",
+}
+ - textInput (microtask)
+
+Event: change Object {
+  "eventCount": 2,
+  "target": 53,
+  "text": "A",
+}
+
+Event: changeText A
+ - change (microtask)
+ - changeText (microtask)
+
+Event: textInput Object {
+  "previousText": "",
+  "range": Object {
+    "end": 0,
+    "start": 0,
+  },
+  "target": 53,
+  "text": "A",
+}
+ - textInput (microtask)
+
+Event: selectionChange Object {
+  "selection": Object {
+    "end": 1,
+    "start": 1,
+  },
+}
+
+ - selectionChange (microtask)
+ - textInput (macrotask)
+ - change (macrotask)
+ - changeText (macrotask)
+ - textInput (macrotask)
+ - selectionChange (macrotask)
+```
+
 **Notes:**
 * each of the initial events: `pressIn`, `focus`, `pressOut` yields for micro and macro task resolution after the event.
 
@@ -555,7 +648,6 @@ Event: selectionChange Object {
  - selectionChange (macrotask)
 ```
 
-**Notes:**
 **Notes:**
 * each of the events: `keyPress`, `textInput`, etc, yields for micro task resolution after the event.
 * macro task resolution grouped into following grous:
