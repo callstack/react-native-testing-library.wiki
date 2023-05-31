@@ -551,6 +551,54 @@ Event: focus Object {
  - focus (macrotask)
 ```
 
+**Notes:**
+* each of the initial events: `pressIn`, `focus`, `pressOut` yields for micro and macro task resolution after the event.
+
+## Typing
+
+**iOS**
+
+```
+Event: keyPress Object {
+  "eventCount": 2,
+  "key": "A",
+  "target": 149,
+}
+ - keyPress (microtask)
+ - keyPress (macrotask)
+Event: textInput Object {
+  "eventCount": 2,
+  "previousText": "",
+  "range": Object {
+    "end": 0,
+    "start": 0,
+  },
+  "target": 149,
+  "text": "A",
+}
+ - textInput (microtask)
+ - textInput (macrotask)
+Event: change Object {
+  "eventCount": 3,
+  "target": 149,
+  "text": "A",
+}
+Event: changeText A
+ - change (microtask)
+ - changeText (microtask)
+Event: selectionChange Object {
+  "selection": Object {
+    "end": 1,
+    "start": 1,
+  },
+  "target": 149,
+}
+ - selectionChange (microtask)
+ - change (macrotask)
+ - changeText (macrotask)
+ - selectionChange (macrotask)
+```
+
 **Android**
 ```
 Event: textInput Object {
@@ -601,56 +649,9 @@ Event: selectionChange Object {
 ```
 
 **Notes:**
-* each of the initial events: `pressIn`, `focus`, `pressOut` yields for micro and macro task resolution after the event.
-
-## Typing
-
-**iOS**
-
-```
-Event: keyPress Object {
-  "eventCount": 2,
-  "key": "A",
-  "target": 149,
-}
- - keyPress (microtask)
- - keyPress (macrotask)
-Event: textInput Object {
-  "eventCount": 2,
-  "previousText": "",
-  "range": Object {
-    "end": 0,
-    "start": 0,
-  },
-  "target": 149,
-  "text": "A",
-}
- - textInput (microtask)
- - textInput (macrotask)
-Event: change Object {
-  "eventCount": 3,
-  "target": 149,
-  "text": "A",
-}
-Event: changeText A
- - change (microtask)
- - changeText (microtask)
-Event: selectionChange Object {
-  "selection": Object {
-    "end": 1,
-    "start": 1,
-  },
-  "target": 149,
-}
- - selectionChange (microtask)
- - change (macrotask)
- - changeText (macrotask)
- - selectionChange (macrotask)
-```
-
-**Notes:**
 * each of the events: `keyPress`, `textInput`, etc, yields for micro task resolution after the event.
-* macro task resolution grouped into following grous:
+* macro task resolution on iOS grouped into following groups:
   * keyPress
   * textInput
   * change + changeText + selectionChange
+* macro task resolution on Android is grouped into single group
