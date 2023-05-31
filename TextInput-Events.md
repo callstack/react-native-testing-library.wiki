@@ -459,7 +459,7 @@ Event: blur {"target": 83}
 Event: endEditing {"target": 83, "text": "C"}
 ```
 
-# Micro & Macro tasks:
+# Micro & Macro tasks after events:
 
 ## Initial press
 ```
