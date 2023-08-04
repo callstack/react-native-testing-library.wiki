@@ -655,3 +655,75 @@ Event: selectionChange Object {
   * textInput
   * change + changeText + selectionChange
 * macro task resolution on Android is grouped into single group
+
+
+## Clearing TextInput
+
+Scenario:
+1. TextInput Events experiment
+2. Fill in TextInput with Random text, focus out
+3. Start recording events
+4. Enter text field
+5. Select all text using context menu
+6. Press backspace
+7. Exit TextInput
+
+### iOS
+```
+// Enter
+Event: pressIn {"changedTouches": [[Circular]], "identifier": 1, "locationX": 59.5, "locationY": 6, "pageX": 79.5, "pageY": 90, "target": 75, "timestamp": 166484128.726374, "touches": [[Circular]]}
+Event: focus {"eventCount": 23, "target": 75, "text": "Test"}
+Event: pressOut {"changedTouches": [[Circular]], "identifier": 1, "locationX": 59.5, "locationY": 6, "pageX": 79.5, "pageY": 90, "target": 75, "timestamp": 166484183.03356, "touches": []}
+
+// Select all (Cmd+A)
+Event: selectionChange {"selection": {"end": 4, "start": 0}, "target": 75}
+
+// Press backspace
+Event: keyPress {"eventCount": 23, "key": "Backspace", "target": 75}
+Event: textInput {"eventCount": 23, "previousText": "Test", "range": {"end": 4, "start": 0}, "target": 75, "text": ""}
+Event: change {"eventCount": 24, "target": 75, "text": ""}
+Event: changeText 
+Event: selectionChange {"selection": {"end": 0, "start": 0}, "target": 75}
+Event: contentSizeChange {"contentSize": {"height": 21.5, "width": 143.5}, "target": 75}
+
+// Exit
+Event: endEditing {"eventCount": 24, "target": 75, "text": ""}
+Event: blur {"eventCount": 24, "target": 75, "text": ""}
+```
+
+### iOS (clear button)
+```
+Event: pressIn {"changedTouches": [[Circular]], "identifier": 1, "locationX": 321, "locationY": 19.5, "pageX": 341, "pageY": 103.5, "target": 75, "timestamp": 166027702.319404, "touches": [[Circular]]}
+Event: keyPress {"eventCount": 18, "key": "Backspace", "target": 75}
+Event: textInput {"eventCount": 18, "previousText": "", "range": {"end": 4, "start": 0}, "target": 75, "text": ""}
+Event: selectionChange {"selection": {"end": 0, "start": 0}, "target": 75}
+Event: contentSizeChange {"contentSize": {"height": 21.5, "width": 143.5}, "target": 75}
+Event: change {"eventCount": 19, "target": 75, "text": ""}
+Event: changeText 
+Event: selectionChange {"selection": {"end": 0, "start": 0}, "target": 75}
+Event: focus {"eventCount": 19, "target": 75, "text": ""}
+Event: pressOut {"changedTouches": [[Circular]], "identifier": 1, "locationX": 321, "locationY": 19.5, "pageX": 341, "pageY": 103.5, "target": 75, "timestamp": 166027788.429719, "touches": []}
+```
+
+### Android
+```
+// Enter
+Event: pressIn {"changedTouches": [[Circular]], "identifier": 0, "locationX": 18.172496795654297, "locationY": 24.707475662231445, "pageX": 38.1724967956543, "pageY": 124.70747375488281, "target": 53, "targetSurface": -1, "timestamp": 216026, "touches": [[Circular]]}
+Event: focus {"target": 53}
+Event: pressOut {"changedTouches": [[Circular]], "identifier": 0, "locationX": 18.172496795654297, "locationY": 24.707475662231445, "pageX": 38.1724967956543, "pageY": 124.70747375488281, "target": 53, "targetSurface": -1, "timestamp": 216070, "touches": []}
+
+// Select all
+Event: selectionChange {"selection": {"end": 4, "start": 0}}
+
+// Press backspace
+Event: textInput {"previousText": "Test", "range": {"end": 4, "start": 0}, "target": 53, "text": ""}
+Event: change {"eventCount": 20, "target": 53, "text": ""}
+Event: changeText 
+Event: textInput {"previousText": "Test", "range": {"end": 4, "start": 0}, "target": 53, "text": ""}
+Event: selectionChange {"selection": {"end": 0, "start": 0}}
+Event: contentSizeChange {"contentSize": {"height": 45.818180084228516, "width": 352.7272644042969}, "target": 53}
+
+// Exit
+Event: blur {"target": 53}
+Event: endEditing {"target": 53, "text": ""}
+```
