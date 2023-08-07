@@ -727,3 +727,26 @@ Event: contentSizeChange {"contentSize": {"height": 45.818180084228516, "width":
 Event: blur {"target": 53}
 Event: endEditing {"target": 53, "text": ""}
 ```
+
+### User Event design
+
+```
+// Step 1: enter
+- focus (skip pressIn/pressOut in sync with RTL UserEvent clear())
+
+// Step 2: select all
+- selectionChange: whole text
+
+// Step 3: clear with backspace key (in sync with type())
+- keyPress: backspace
+- textInput: "" & "previous text" (for multiline only)
+- change: ""
+- changeText: ""
+- selectionChange: zero range
+- contentSizeChange: (for multiline-only)
+
+// Step 4: exit
+- blur
+
+
+```
