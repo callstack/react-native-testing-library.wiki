@@ -59,7 +59,7 @@ TODO: perform full check. Quick check showed that on iOS lack of `selected` stat
 | ------- | ------------- | ----- | ----- | ------ | ---------- | ---- | ----------------- |
 | `<View accessible accessibilityState={{ expanded: true }}` /> | "expanded" | (none) | "expanded" | (none) | (none) | (none) | (none) |
 | `<View accessible accessibilityState={{ expanded: false }}` /> | "collapsed" | (none) | "collapsed" | (none) | (none) | (none) | (none) 
-| `<View accessible />` | (none) | (none) | (none) | (none) | (none) | (none) | Button |
+| `<View accessible />` | (none) | (none) | (none) | (none) | (none) | (none) | (none) |
 
 ### Android
 | Control | Screen Reader |
