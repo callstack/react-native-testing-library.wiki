@@ -59,11 +59,11 @@ TODO: perform full check. Quick check showed that on iOS lack of `selected` stat
 | ------- | ------------- | ----- | ----- | ------ | ---------- | ---- | ----------------- |
 | `<View accessible accessibilityState={{ disabled: true }}` /> | "expanded" | (none) | "expanded" | (none) | (none) | (none) | (none) |
 | `<View accessible accessibilityState={{ disabled: false }}` /> | "collapsed" | (none) | "collapsed" | (none) | (none) | (none) | (none) 
-| `<View accessible /> | (none) | (none) | (none) | (none) | (none) | (none) | Button |
+| `<View accessible />` | (none) | (none) | (none) | (none) | (none) | (none) | Button |
 
 ### Android
 | Control | Screen Reader |
 | ------- | ------------- |
 | `<View accessible accessibilityRole="menu" accessibilityState={{ disabled: true }}` /> | "expanded menu, actions available use tap with 3 fingers to view" |
 | `<View accessible accessibilityRole="menu" accessibilityState={{ disabled: false }}` /> | "collapsed menu, actions available use tap with 3 fingers to view" |
-| `<View accessible accessibilityRole="menu" /> | "menu, actions available use tap with 3 fingers to view" |
+| `<View accessible accessibilityRole="menu" />` | "menu, actions available use tap with 3 fingers to view" |
