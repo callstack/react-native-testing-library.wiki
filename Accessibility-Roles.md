@@ -2,11 +2,11 @@
 
 ### iOS
 
-|Element|Traits|Label|
-|-------|------|-----|
-| `<View accessible />` | (none) | (none) |
-| `<View accessible accessibilityRole="none" />` | Static Text | Hello |
-| `<Text accessibilityRole="none">Hello</Text>` | Static Text | Hello |
+|Element|Traits|Label|Screen Reader|
+|-------|------|-----|-------------|
+| `<View accessible />` | (none) | (none) | ... |
+| `<View accessible accessibilityRole="none" />` | Static Text | Hello | ... |
+| `<Text accessibilityRole="none">Hello</Text>` | Static Text | Hello | ... |
 
 ### Android
 
