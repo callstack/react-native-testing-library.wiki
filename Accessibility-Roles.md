@@ -4,10 +4,10 @@
 
 |Element|Traits|Label|Screen Reader|
 |-------|------|-----|-------------|
-| `<View accessible />` | (empty) | (none) | ... |
-| `<View accessible accessibilityRole="none" />` | (empty) | Hello | ... |
-| `<Text accessibilityRole="none" />` | (empty) | Hello | ... |
-| `<Text />` | Static Text | (empty string) | ... |
+| `<View accessible />` | (empty) | (none) | "Description for element unavailable" |
+| `<View accessible accessibilityRole="none" />` | (empty) | Hello | "Description for element unavailable" |
+| `<Text accessibilityRole="none" />` | (empty) | Hello | "Description for element unavailable" |
+| `<Text />` | Static Text | (empty string) | "Description for element unavailable" |
 
 
 ### Android
@@ -24,10 +24,10 @@
 
 |Element|Traits|Label|Screen Reader|
 |-------|------|-----|-------------|
-| `<Text>Hello</Text>` | Static Text | Hello | ... |
-| `<Text accessibilityRole="text">Hello</Text>` | Static Text | Hello | ... |
-| `<View accessible accessibilityRole="text" accessibilityLabel="Hello" />` | Static Text | Hello | ... |
-| `<View accessible accessibilityLabel="Hello" />` | (empty) | (none) | ... |
+| `<Text>Hello</Text>` | Static Text | Hello | "Hello" |
+| `<Text accessibilityRole="text">Hello</Text>` | Static Text | Hello | "Hello"|
+| `<View accessible accessibilityRole="text" accessibilityLabel="Hello" />` | Static Text | Hello | "Hello" |
+| `<View accessible accessibilityLabel="Hello" />` | (empty) | (none) | "Hello" |
 
 ### Android
 
