@@ -4,9 +4,11 @@
 
 |Element|Traits|Label|Screen Reader|
 |-------|------|-----|-------------|
-| `<View accessible />` | (none) | (none) | ... |
-| `<View accessible accessibilityRole="none" />` | Static Text | Hello | ... |
-| `<Text accessibilityRole="none">Hello</Text>` | Static Text | Hello | ... |
+| `<View accessible />` | (empty) | (none) | ... |
+| `<View accessible accessibilityRole="none" />` | (empty) | Hello | ... |
+| `<Text accessibilityRole="none" />` | (empty) | Hello | ... |
+| `<Text />` | Static Text | (empty string) | ... |
+
 
 ### Android
 
@@ -25,7 +27,7 @@
 | `<Text>Hello</Text>` | Static Text | Hello | ... |
 | `<Text accessibilityRole="text">Hello</Text>` | Static Text | Hello | ... |
 | `<View accessible accessibilityRole="text" accessibilityLabel="Hello" />` | Static Text | Hello | ... |
-| `<View accessible accessibilityLabel="Hello" />` | (none) | (none) | ... |
+| `<View accessible accessibilityLabel="Hello" />` | (empty) | (none) | ... |
 
 ### Android
 
