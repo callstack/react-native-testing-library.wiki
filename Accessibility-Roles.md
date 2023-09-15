@@ -20,12 +20,12 @@
 
 ### iOS
 
-|Element|Traits|Label|
-|-------|------|-----|
-| `<Text>Hello</Text>` | Static Text | Hello |
-| `<Text accessibilityRole="text">Hello</Text>` | Static Text | Hello |
-| `<View accessible accessibilityRole="text" accessibilityLabel="Hello" />` | Static Text | Hello |
-| `<View accessible accessibilityLabel="Hello" />` | (none) | (none) |
+|Element|Traits|Label|Screen Reader|
+|-------|------|-----|-------------|
+| `<Text>Hello</Text>` | Static Text | Hello | ... |
+| `<Text accessibilityRole="text">Hello</Text>` | Static Text | Hello | ... |
+| `<View accessible accessibilityRole="text" accessibilityLabel="Hello" />` | Static Text | Hello | ... |
+| `<View accessible accessibilityLabel="Hello" />` | (none) | (none) | ... |
 
 ### Android
 
