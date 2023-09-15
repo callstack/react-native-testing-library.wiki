@@ -5,7 +5,7 @@
 |Element|Traits|Label|
 |-------|------|-----|
 | `<View accessible />` | (none) | (none) |
-| `<View accessible accessibilityRole="none" | Static Text | Hello |
+| `<View accessible accessibilityRole="none" />` | Static Text | Hello |
 | `<Text accessibilityRole="none">Hello</Text>` | Static Text | Hello |
 
 ### Android
@@ -13,7 +13,7 @@
 |Element|Screen Reader|
 |-------|-------------|
 | `<View accessible />` | ... |
-| `<View accessible accessibilityRole="none" | ... |
+| `<View accessible accessibilityRole="none" />` | ... |
 | `<Text accessibilityRole="none">Hello</Text>` | ... |
 
 ## Default `Text` role
