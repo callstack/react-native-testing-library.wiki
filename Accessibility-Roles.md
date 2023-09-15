@@ -5,8 +5,8 @@
 |Element|Traits|Label|Screen Reader|
 |-------|------|-----|-------------|
 | `<View accessible />` | (empty) | (none) | "Description for element unavailable" |
-| `<View accessible accessibilityRole="none" />` | (empty) | Hello | "Description for element unavailable" |
-| `<Text accessibilityRole="none" />` | (empty) | Hello | "Description for element unavailable" |
+| `<View accessible accessibilityRole="none" />` | (empty) | (none) | "Description for element unavailable" |
+| `<Text accessibilityRole="none" />` | (empty) | (empty string) | "Description for element unavailable" |
 | `<Text />` | Static Text | (empty string) | "Description for element unavailable" |
 
 
