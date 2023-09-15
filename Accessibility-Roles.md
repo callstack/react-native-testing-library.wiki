@@ -14,9 +14,10 @@
 
 |Element|Screen Reader|
 |-------|-------------|
-| `<View accessible />` | ... |
-| `<View accessible accessibilityRole="none" />` | ... |
-| `<Text accessibilityRole="none">Hello</Text>` | ... |
+| `<View accessible />` | (focus click) |
+| `<View accessible accessibilityRole="none" />` | (focus click) |
+| `<Text accessibilityRole="none" />` | (non-focusable sound) |
+| `<Text />` | (non-focusable sound) | 
 
 ## Default `Text` role
 
@@ -33,8 +34,8 @@
 
 |Element|Screen Reader|
 |-------|-------------|
-| `<Text>Hello</Text>` | ... |
-| `<Text accessibilityRole="text">Hello</Text>` | ... |
-| `<View accessible accessibilityLabel="Hello" />` | (none) |
-| `<View accessible accessibilityRole="text" accessibilityLabel="Hello" />` | ... |
+| `<Text>Hello</Text>` | "Hello" |
+| `<Text accessibilityRole="text">Hello</Text>` | "Hello" |
+| `<View accessible accessibilityLabel="Hello" />` | "Hello" |
+| `<View accessible accessibilityRole="text" accessibilityLabel="Hello" />` | "Hello" |
 
