@@ -39,3 +39,23 @@
 | `<View accessible accessibilityLabel="Hello" />` | "Hello" |
 | `<View accessible accessibilityRole="text" accessibilityLabel="Hello" />` | "Hello" |
 
+## Default `TextInput` role
+
+### iOS
+
+|Element|Traits|Label|Screen Reader|
+|-------|------|-----|-------------|
+| `<TextInput value="Hello">` | (empty) | (none) | "Hello" |
+| `<TextInput accessbilityRole="none" value="Hello">` | (empty) | (none) | "Hello" |
+| `<TextInput accessbilityRole="text" value="Hello">` | (empty) | (none) | "Hello" |
+| `<TextInput accessbilityRole="search" value="Hello">` | Search Field | (none) | "Hello - Search Field" |
+
+### Android
+
+|Element|Screen Reader|
+|-------|-------------|
+| `<TextInput value="Hello">` | "Hello - Edit Box" |
+| `<TextInput accessbilityRole="none" value="Hello">` | "Hello" |
+| `<TextInput accessbilityRole="text" value="Hello">` | "Hello" |
+| `<TextInput accessbilityRole="search" value="Hello">` | "Hello - Edit Box" |
+
