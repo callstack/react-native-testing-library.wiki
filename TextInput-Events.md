@@ -746,10 +746,7 @@ Event: endEditing {"target": 53, "text": ""}
 - contentSizeChange: (for multiline-only)
 
 // Step 4: exit
-- blurHello
-
-Hello
-
+- blur
 ```
 
 ## Pasting Text
@@ -780,5 +777,23 @@ Event: blur {"eventCount": 3, "target": 153, "text": "Hello"}
 
 ### Android
 ```
+// Step 1. Enter
+Event: pressIn {"changedTouches": [[Circular]], "identifier": 0, "locationX": 48.75334930419922, "locationY": 22.465774536132812, "pageX": 68.9438247680664, "pageY": 122.65625, "target": 97, "targetSurface": -1, "timestamp": 40841617, "touches": [[Circular]]}
+Event: focus {"target": 97}
+Event: pressOut {"changedTouches": [[Circular]], "identifier": 0, "locationX": 48.75334930419922, "locationY": 22.465774536132812, "pageX": 68.9438247680664, "pageY": 122.65625, "target": 97, "targetSurface": -1, "timestamp": 40841721, "touches": []}
 
+// Step 2. Press to trigger menu
+Event: pressIn {"changedTouches": [[Circular]], "identifier": 0, "locationX": 48.75334930419922, "locationY": 22.465774536132812, "pageX": 68.9438247680664, "pageY": 122.65625, "target": 97, "targetSurface": -1, "timestamp": 40843111, "touches": [[Circular]]}
+Event: pressOut {"changedTouches": [[Circular]], "identifier": 0, "locationX": 48.75334930419922, "locationY": 22.465774536132812, "pageX": 68.9438247680664, "pageY": 122.65625, "target": 97, "targetSurface": -1, "timestamp": 40844142, "touches": []}
+
+// Step 3. Actual paste
+Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 97, "text": "Hello"}
+Event: change {"eventCount": 2, "target": 97, "text": "Hello"}
+Event: changeText Hello
+Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 97, "text": "Hello"}
+Event: selectionChange {"selection": {"end": 5, "start": 5}}
+
+// Step 4. Exit
+Event: blur {"target": 97}
+Event: endEditing {"target": 97, "text": "pageY"}
 ```
