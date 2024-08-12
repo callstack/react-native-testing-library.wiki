@@ -788,7 +788,8 @@ Event: pressOut {"changedTouches": [[Circular]], "identifier": 0, "locationX": 4
 
 // Step 3. Actual paste
 Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 97, "text": "Hello"}
-Event: change {"eventCount": 2, "target": 97, "text": "Hello"}
+Event: contentSizeChange {"contentSize": {"height": 40.761905670166016, "width": 399473.53125}, "target": 97}
+Event: change {"eventCount": 50, "target": 97, "text": "Hello"}
 Event: changeText Hello
 Event: textInput {"previousText": "", "range": {"end": 0, "start": 0}, "target": 97, "text": "Hello"}
 Event: selectionChange {"selection": {"end": 5, "start": 5}}
