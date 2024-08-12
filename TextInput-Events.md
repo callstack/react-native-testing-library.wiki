@@ -797,3 +797,26 @@ Event: selectionChange {"selection": {"end": 5, "start": 5}}
 Event: blur {"target": 97}
 Event: endEditing {"target": 97, "text": "pageY"}
 ```
+
+### User Event design
+```
+// Step 1: Enter
+- pressIn {"changedTouches": [[Circular]], "identifier": 1, "locationX": 34.33332824707031, "locationY": 28.333333333333314, "pageX": 54.33332824707031, "pageY": 146, "target": 153, "timestamp": 2948717.0664166664, "touches": [[Circular]]}
+- focus {"eventCount": 2, "target": 153, "text": ""}
+- pressOut {"changedTouches": [[Circular]], "identifier": 1, "locationX": 34.33332824707031, "locationY": 28.333333333333314, "pageX": 54.33332824707031, "pageY": 146, "target": 153, "timestamp": 2948811.551, "touches": []}
+
+// Step 2. Press to trigger menu
+- pressIn {"changedTouches": [[Circular]], "identifier": 1, "locationX": 34.33332824707031, "locationY": 28.333333333333314, "pageX": 54.33332824707031, "pageY": 146, "target": 153, "timestamp": 2949547.4370000004, "touches": [[Circular]]}
+- pressOut {"changedTouches": [[Circular]], "identifier": 1, "locationX": 34.33332824707031, "locationY": 28.333333333333314, "pageX": 54.33332824707031, "pageY": 146, "target": 153, "timestamp": 2950717.1967916666, "touches": []}
+
+// Step 3. Actual paste
+- textInput {"eventCount": 2, "previousText": "", "range": {"end": 0, "start": 0}, "target": 153, "text": "Hello"}
+- change {"eventCount": 3, "target": 153, "text": "Hello"}
+- changeText Hello
+- selectionChange {"selection": {"end": 5, "start": 5}, "target": 153}
+- contentSizeChange {"contentSize": {"height": 21.666666666666668, "width": 41}, "target": 153}
+
+// Step 4. Exit
+- endEditing {"eventCount": 3, "target": 153, "text": "Hello"}
+- blur {"eventCount": 3, "target": 153, "text": "Hello"}
+```
