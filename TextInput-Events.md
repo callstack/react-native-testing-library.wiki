@@ -366,7 +366,7 @@ LOG  Event: submitEditing {"target": 53, "text": "AAAA"}
 LOG  Event: blur {"target": 53}
 ```
 
-# Using backspace
+## Using backspace
 
 Android:
 ```
@@ -543,16 +543,13 @@ Event: endEditing {"target": 97, "text": "pageY"}
 ### User Event design
 ```
 // Step 1: Enter
-- pressIn {"changedTouches": [[Circular]], "identifier": 1, "locationX": 34.33332824707031, "locationY": 28.333333333333314, "pageX": 54.33332824707031, "pageY": 146, "target": 153, "timestamp": 2948717.0664166664, "touches": [[Circular]]}
-- focus {"eventCount": 2, "target": 153, "text": ""}
-- pressOut {"changedTouches": [[Circular]], "identifier": 1, "locationX": 34.33332824707031, "locationY": 28.333333333333314, "pageX": 54.33332824707031, "pageY": 146, "target": 153, "timestamp": 2948811.551, "touches": []}
+- focus
 
-// Step 2. Press to trigger menu
-- pressIn {"changedTouches": [[Circular]], "identifier": 1, "locationX": 34.33332824707031, "locationY": 28.333333333333314, "pageX": 54.33332824707031, "pageY": 146, "target": 153, "timestamp": 2949547.4370000004, "touches": [[Circular]]}
-- pressOut {"changedTouches": [[Circular]], "identifier": 1, "locationX": 34.33332824707031, "locationY": 28.333333333333314, "pageX": 54.33332824707031, "pageY": 146, "target": 153, "timestamp": 2950717.1967916666, "touches": []}
+// Step 2: select all
+- selectionChange: whole text
 
 // Step 3. Actual paste
-- change {"eventCount": 3, "target": 153, "text": "Hello"}
+- change {"text": "Hello"}
 - changeText Hello
 - selectionChange {"selection": {"end": 5, "start": 5}, "target": 153}
 - contentSizeChange {"contentSize": {"height": 21.666666666666668, "width": 41}, "target": 153}
