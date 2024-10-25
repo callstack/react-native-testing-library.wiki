@@ -85,7 +85,7 @@
 ### Normal press
 
 -  [0ms] Event: `pressIn`
-  - `{"changedTouches": [[Circular]], "identifier": 0, "locationX": 32.75743865966797, "locationY": 7.605282783508301, "pageX": 52.94791793823242, "pageY": 233.51004028320312, "target": 113, "targetSurface": -1, "timestamp": 145997852, "touches": [[Circular]]}`
+   - `{"changedTouches": [[Circular]], "identifier": 0, "locationX": 32.75743865966797, "locationY": 7.605282783508301, "pageX": 52.94791793823242, "pageY": 233.51004028320312, "target": 113, "targetSurface": -1, "timestamp": 145997852, "touches": [[Circular]]}`
 - [321ms] Event: `pressOut`
   - `{"changedTouches": [[Circular]], "identifier": 0, "locationX": 32.75743865966797, "locationY": 7.605282783508301, "pageX": 52.94791793823242, "pageY": 233.51004028320312, "target": 113, "targetSurface": -1, "timestamp": 145998163, "touches": []}`
 - [0ms] Event: `press`
