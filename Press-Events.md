@@ -4,9 +4,9 @@
 
 ### Short press
 
--  [0ms] Event: pressIn {"changedTouches": [[Circular]], "identifier": 1, "locationX": 152.3333282470703, "locationY": 16.666661580403627, "pageX": 192.3333282470703, "pageY": 154.3333282470703, "target": 127, "timestamp": 23843430.815791667, "touches": [[Circular]]}
-- [14ms] Event: press {"changedTouches": [[Circular]], "identifier": 1, "locationX": 152.3333282470703, "locationY": 16.666661580403627, "pageX": 192.3333282470703, "pageY": 154.3333282470703, "target": 127, "timestamp": 23843445.660291664, "touches": []}
-- [116ms] Event: pressOut {"changedTouches": [[Circular]], "identifier": 1, "locationX": 152.3333282470703, "locationY": 16.666661580403627, "pageX": 192.3333282470703, "pageY": 154.3333282470703, "target": 127, "timestamp": 23843445.660291664, "touches": []}
+-  [0ms] Event: `pressIn {"changedTouches": [[Circular]], "identifier": 1, "locationX": 152.3333282470703, "locationY": 16.666661580403627, "pageX": 192.3333282470703, "pageY": 154.3333282470703, "target": 127, "timestamp": 23843430.815791667, "touches": [[Circular]]}`
+- [14ms] Event: `press {"changedTouches": [[Circular]], "identifier": 1, "locationX": 152.3333282470703, "locationY": 16.666661580403627, "pageX": 192.3333282470703, "pageY": 154.3333282470703, "target": 127, "timestamp": 23843445.660291664, "touches": []}`
+- [116ms] Event: `pressOut {"changedTouches": [[Circular]], "identifier": 1, "locationX": 152.3333282470703, "locationY": 16.666661580403627, "pageX": 192.3333282470703, "pageY": 154.3333282470703, "target": 127, "timestamp": 23843445.660291664, "touches": []}`
 
 ### Normal press
 
